@@ -1,0 +1,4 @@
+# Phase One only. Add model/dashboard dependencies when those phases begin.
+pandas>=2.2,<3
+pyarrow>=17,<24
+pytest>=8,<10

@@ -1,0 +1,24 @@
+CAROL — BROWSER SIMULATION
+
+1. Extract the entire ZIP. Keep all files together.
+2. Open index.html in a browser. No Python installation is needed for local viewing.
+3. Use Next step, choose a scenario and change history length.
+4. interactive.html is the original interactive simulation for modern browsers.
+
+The lightweight index.html uses real page links, not JavaScript controls, for
+compatibility with restricted browsers. A phone may not allow local HTML files
+in Opera Mini. In that case the folder needs static web hosting and an HTTPS URL.
+This package has NOT been published online; it does not include a live URL.
+Opera Mini proxy mode cannot be assumed to reach a laptop's localhost address.
+
+Optional laptop preview from this extracted folder:
+python3 -m http.server 8000 --bind 127.0.0.1
+Then open http://127.0.0.1:8000 in the laptop browser.
+
+PRESENTATION SCRIPT
+The current request stays POST /login in both scenarios.
+RF-Current sees only that request. RF-History also sees recent activity summaries.
+LSTM sees ordered event vectors from the same history horizon.
+Changing the scenario changes historical context, not the current target.
+The experiment will measure whether those differences help; this demonstration
+contains no trained-model decisions or benchmark scores.

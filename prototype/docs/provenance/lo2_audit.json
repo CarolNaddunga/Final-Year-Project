@@ -1,0 +1,73 @@
+{
+  "target": "observed HTTP 4xx/5xx",
+  "source_sha256": {
+    "locust_client.py": "a0c1831146cce75e4efe647398711edf6f1d86606b96438bf078191e6a29fba4",
+    "locust_user.py": "5d71c948558830dd1150c2ca63c0543b06dfac6346fa44b95b896d5dfc601be4"
+  },
+  "mapped_functions": 32,
+  "files": [
+    {
+      "run": "LO2_run_1739980802",
+      "test": "delete_token_404",
+      "all_lines": 2997,
+      "mapped_messages": 1157,
+      "retained": 1147,
+      "failures": 179,
+      "ambiguous_time_or_status": 10
+    },
+    {
+      "run": "LO2_run_1739386801",
+      "test": "register_service_400_service_type",
+      "all_lines": 2802,
+      "mapped_messages": 1127,
+      "retained": 1117,
+      "failures": 122,
+      "ambiguous_time_or_status": 10
+    },
+    {
+      "run": "LO2_run_1739721601",
+      "test": "register_user_400_user_exists",
+      "all_lines": 2501,
+      "mapped_messages": 917,
+      "retained": 915,
+      "failures": 164,
+      "ambiguous_time_or_status": 2
+    },
+    {
+      "run": "LO2_run_1739764801",
+      "test": "access_token_missing_authorization_header_400",
+      "all_lines": 2957,
+      "mapped_messages": 907,
+      "retained": 895,
+      "failures": 116,
+      "ambiguous_time_or_status": 12
+    },
+    {
+      "run": "LO2_run_1740142801",
+      "test": "update_client_400_clientType",
+      "all_lines": 3141,
+      "mapped_messages": 1327,
+      "retained": 1317,
+      "failures": 139,
+      "ambiguous_time_or_status": 10
+    },
+    {
+      "run": "LO2_run_1740445201",
+      "test": "update_password_404_user_not_found",
+      "all_lines": 3428,
+      "mapped_messages": 1511,
+      "retained": 1495,
+      "failures": 255,
+      "ambiguous_time_or_status": 16
+    },
+    {
+      "run": "LO2_run_1739581201",
+      "test": "code_verifier_missing_pkce_400",
+      "all_lines": 2709,
+      "mapped_messages": 839,
+      "retained": 833,
+      "failures": 128,
+      "ambiguous_time_or_status": 6
+    }
+  ]
+}

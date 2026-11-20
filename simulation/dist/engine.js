@@ -1,0 +1,8 @@
+(function(root){
+const event=(path,status,gap)=>({path,status,gap,method:path==='/login'?'POST':'GET'});
+const scenarios={normal:[event('/items',200,15),event('/cart',200,12),event('/items',200,20),event('/cart',200,10),event('/items',200,18),event('/login',200,16)],suspicious:Array.from({length:6},()=>event('/login',401,1)),retry:[event('/items',200,20),event('/login',401,40),event('/login',401,35),event('/login',401,30),event('/login',200,25),event('/cart',200,20)]};
+const sigmoid=x=>1/(1+Math.exp(-x));
+function vector(e){return [Number(e.method==='POST'),Number(e.path==='/login'),Number(e.path==='/cart'),Number(e.status!==null),Number(e.status!==null&&e.status>=400),e.gap/60];}
+function compute(name,n,reverse=false){const prior=scenarios[name].slice(-n);if(reverse)prior.reverse();const target={path:'/login',method:'POST',status:null,gap:5};const all=prior.concat([target]);let c=0,h=0;const states=all.map(e=>{const v=vector(e);const x=.1*v[0]+.15*v[1]-.1*v[2]-.25*v[3]+1.25*v[4]-.2*v[5];const f=sigmoid(.6+.25*h),i=sigmoid(.8*x+.2*h),g=Math.tanh(x+.25*h),o=sigmoid(.3+.2*x);const before=c;c=f*c+i*g;h=o*Math.tanh(c);return {v,x,f,i,g,o,before,c,h,score:sigmoid(2*h-.3)};});let trailing=0;for(let j=prior.length-1;j>=0&&prior[j].status>=400;j--)trailing++;const errors=prior.filter(e=>e.status>=400).length,meanGap=prior.reduce((a,e)=>a+e.gap,0)/n;return {prior,target,states,errors,trailing,meanGap,current:[.2,.15,.25],history:[errors>=3?.8:.2,meanGap<5?.75:.15,trailing>=3?.85:.1]};}
+const api={compute,scenarios,vector};if(typeof module!=='undefined')module.exports=api;root.CarolLab=api;
+})(typeof window!=='undefined'?window:globalThis);
