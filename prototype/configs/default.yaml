@@ -1,9 +1,0 @@
-project: carol-api-prototype
-phase: exploratory_http_failure_pilot
-primary_security_dataset_confirmed: false
-pilot_dataset: LO2v2
-endpoint: observed_4xx_or_5xx
-ordering: completion_time_within_run_test_segment
-history_lengths: [2, 4, 8]
-seeds: [17, 31, 47]
-# Descriptive snapshot. Executable pilot protocol: src/experiments/compare.py.

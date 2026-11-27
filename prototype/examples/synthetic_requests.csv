@@ -1,4 +1,0 @@
-request_id,timestamp,method,endpoint,synthetic_label
-001,2026-01-01T10:00:00Z,GET,/example/items,normal
-002,2026-01-01T10:00:01Z,POST,/example/items,abnormal
-003,2026-01-01T10:00:02Z,GET,,normal
